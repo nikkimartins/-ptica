@@ -1,0 +1,84 @@
+
+/* FLASHCARD - ÓPTICA */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #020617, #0c4a6e, #164e63);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flashcard {
+    width: 320px;
+    min-height: 400px;
+    padding: 30px;
+    background: linear-gradient(145deg, #0e7490, #164e63);
+    border: 2px solid #38bdf8;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+    text-align: center;
+    transition: transform 0.4s, box-shadow 0.4s;
+    cursor: pointer;
+}
+
+.flashcard:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 35px rgba(56, 189, 248, 0.7);
+}
+
+.flashcard h1 {
+    font-size: 28px;
+    color: #bae6fd;
+    margin-bottom: 20px;
+}
+
+.flashcard h2 {
+    font-size: 21px;
+    color: #f0f9ff;
+    margin-bottom: 15px;
+}
+
+.flashcard p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e0f2fe;
+}
+
+.flashcard .icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.flashcard .resposta {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: rgba(2, 132, 199, 0.3);
+    border-radius: 12px;
+    border: 1px solid #7dd3fc;
+}
+
+.flashcard button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background-color: #38bdf8;
+    color: #082f49;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.flashcard button:hover {
+    background-color: #bae6fd;
+    transform: scale(1.05);
+}
