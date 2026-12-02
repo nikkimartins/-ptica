@@ -2,150 +2,352 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flashcard - Óptica</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards de Óptica</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #061a40, #075985, #0ea5e9);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            padding: 20px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #031b3d, #075985, #0891b2);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
 
-        h1 {
-            margin-bottom: 15px;
-            font-size: 36px;
-        }
+.container {
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+}
 
-        p {
-            margin-bottom: 30px;
-            color: #dbeafe;
-        }
+h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
 
-        .container {
-            perspective: 1000px;
-            width: 320px;
-            height: 220px;
-        }
+.subtitulo {
+    color: #bae6fd;
+    margin-bottom: 25px;
+}
 
-        .flashcard {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.7s;
-            cursor: pointer;
-        }
+.progresso {
+    margin-bottom: 15px;
+    font-size: 15px;
+}
 
-        .flashcard.virado {
-            transform: rotateY(180deg);
-        }
+.barra {
+    height: 8px;
+    background: #164e63;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
 
-        .frente, .verso {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 25px;
-            text-align: center;
-            backface-visibility: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-        }
+.barra-progresso {
+    height: 100%;
+    width: 0%;
+    background: #38bdf8;
+    transition: width 0.3s;
+}
 
-        .frente {
-            background: #ffffff;
-            color: #075985;
-        }
+.cartao {
+    height: 280px;
+    perspective: 1000px;
+    cursor: pointer;
+}
 
-        .verso {
-            background: #082f49;
-            color: white;
-            transform: rotateY(180deg);
-        }
+.cartao-interno {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
 
-        h2 {
-            margin-bottom: 15px;
-        }
+.cartao.virado .cartao-interno {
+    transform: rotateY(180deg);
+}
 
-        .frente p, .verso p {
-            font-size: 17px;
-            margin: 0;
-            color: inherit;
-        }
+.frente, .verso {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+    box-shadow: 0 10px 25px #0005;
+}
 
-        button {
-            margin-top: 30px;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 25px;
-            background: #38bdf8;
-            color: #082f49;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+.frente {
+    background: white;
+    color: #075985;
+}
 
-        button:hover {
-            background: white;
-            transform: scale(1.05);
-        }
+.verso {
+    background: #082f49;
+    color: white;
+    transform: rotateY(180deg);
+}
 
-        .icone {
-            font-size: 35px;
-            margin-bottom: 10px;
-        }
-    </style>
+.icone {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin-bottom: 15px;
+    font-size: 23px;
+}
+
+.resposta {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.dica {
+    margin-top: 15px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.botoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #38bdf8;
+    color: #082f49;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+#anterior {
+    background: #bae6fd;
+}
+
+#reiniciar {
+    background: #e0f2fe;
+}
+
+</style>
 </head>
 
 <body>
 
-    <h1>🔭 Óptica</h1>
-    <p>Aprenda Física de maneira interativa!</p>
+<div class="container">
 
-    <div class="container">
-        <div class="flashcard" id="flashcard">
+    <h1>🔭 Flashcards de Óptica</h1>
+    <p class="subtitulo">Aprenda Física de maneira interativa!</p>
+
+    <div class="progresso" id="progresso">
+        Pergunta 1 de 15
+    </div>
+
+    <div class="barra">
+        <div class="barra-progresso" id="barra"></div>
+    </div>
+
+    <div class="cartao" id="cartao" onclick="virarCartao()">
+
+        <div class="cartao-interno">
 
             <div class="frente">
                 <div class="icone">💡</div>
-                <h2>O que é Óptica?</h2>
-                <p>Clique no botão para descobrir a resposta.</p>
+                <h2 id="pergunta"></h2>
+                <p class="dica">Clique no cartão para revelar a resposta.</p>
             </div>
 
             <div class="verso">
                 <div class="icone">🌈</div>
                 <h2>Resposta</h2>
-                <p>É a área da Física que estuda a luz, sua propagação e seus fenômenos.</p>
+                <p class="resposta" id="resposta"></p>
             </div>
 
         </div>
+
     </div>
 
-    <button onclick="virarCartao()">Virar Flashcard</button>
+    <div class="botoes">
+        <button id="anterior" onclick="anterior(event)">⬅ Voltar</button>
+        <button onclick="virarCartao(event)">👀 Revelar</button>
+        <button onclick="proxima(event)">Próxima ➡</button>
+    </div>
 
-    <script>
-        function virarCartao() {
-            const cartao = document.getElementById("flashcard");
-            cartao.classList.toggle("virado");
-        }
-    </script>
+    <div class="botoes">
+        <button id="reiniciar" onclick="reiniciar(event)">🔄 Reiniciar</button>
+    </div>
+
+</div>
+
+<script>
+
+const flashcards = [
+
+{
+pergunta: "1. O que é Óptica?",
+resposta: "É a área da Física que estuda a luz e seus fenômenos."
+},
+
+{
+pergunta: "2. O que é a luz?",
+resposta: "É uma forma de energia que se propaga por ondas eletromagnéticas."
+},
+
+{
+pergunta: "3. O que é reflexão da luz?",
+resposta: "É o fenômeno em que a luz retorna ao meio de origem após atingir uma superfície."
+},
+
+{
+pergunta: "4. O que é refração da luz?",
+resposta: "É a mudança de velocidade e, geralmente, de direção da luz ao passar de um meio para outro."
+},
+
+{
+pergunta: "5. O que é absorção da luz?",
+resposta: "É quando um material absorve a energia luminosa que recebe."
+},
+
+{
+pergunta: "6. O que são corpos transparentes?",
+resposta: "São materiais que permitem a passagem da luz e possibilitam enxergar nitidamente através deles."
+},
+
+{
+pergunta: "7. O que são corpos translúcidos?",
+resposta: "Permitem a passagem parcial da luz, mas não formam imagens nítidas."
+},
+
+{
+pergunta: "8. O que são corpos opacos?",
+resposta: "São materiais que não permitem a passagem da luz."
+},
+
+{
+pergunta: "9. O que é um espelho plano?",
+resposta: "É uma superfície plana e refletora que forma imagens virtuais, direitas e de mesmo tamanho."
+},
+
+{
+pergunta: "10. O que é um espelho côncavo?",
+resposta: "É um espelho curvado para dentro, que pode ampliar ou reduzir imagens dependendo da posição do objeto."
+},
+
+{
+pergunta: "11. O que é um espelho convexo?",
+resposta: "É um espelho curvado para fora, que forma imagens virtuais, direitas e menores."
+},
+
+{
+pergunta: "12. O que são lentes convergentes?",
+resposta: "São lentes que aproximam os raios de luz paralelos em direção a um foco."
+},
+
+{
+pergunta: "13. O que são lentes divergentes?",
+resposta: "São lentes que afastam os raios de luz paralelos, como se viessem de um foco."
+},
+
+{
+pergunta: "14. O que é dispersão da luz?",
+resposta: "É a separação da luz branca em diferentes cores, como acontece em um arco-íris."
+},
+
+{
+pergunta: "15. O que é sombra?",
+resposta: "É a região que não recebe luz diretamente porque um objeto opaco bloqueia sua passagem."
+}
+
+];
+
+let atual = 0;
+
+function atualizar() {
+
+    document.getElementById("pergunta").textContent =
+        flashcards[atual].pergunta;
+
+    document.getElementById("resposta").textContent =
+        flashcards[atual].resposta;
+
+    document.getElementById("progresso").textContent =
+        `Pergunta ${atual + 1} de ${flashcards.length}`;
+
+    document.getElementById("barra").style.width =
+        ((atual + 1) / flashcards.length * 100) + "%";
+
+    document.getElementById("cartao").classList.remove("virado");
+}
+
+function virarCartao(event) {
+    if (event) event.stopPropagation();
+
+    document.getElementById("cartao")
+        .classList.toggle("virado");
+}
+
+function proxima(event) {
+    if (event) event.stopPropagation();
+
+    if (atual < flashcards.length - 1) {
+        atual++;
+    } else {
+        atual = 0;
+    }
+
+    atualizar();
+}
+
+function anterior(event) {
+    if (event) event.stopPropagation();
+
+    if (atual > 0) {
+        atual--;
+    } else {
+        atual = flashcards.length - 1;
+    }
+
+    atualizar();
+}
+
+function reiniciar(event) {
+    if (event) event.stopPropagation();
+
+    atual = 0;
+    atualizar();
+}
+
+atualizar();
+
+</script>
 
 </body>
 </html>
